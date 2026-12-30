@@ -57,7 +57,7 @@ dependencies {
     // for Room
     implementation("androidx.room:room-runtime:2.8.5")
 
-    ksp("androidx.room:room-compiler:2.5.0")
+    ksp("androidx.room:room-compiler:2.8.5")
 
     //for coroutines
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
