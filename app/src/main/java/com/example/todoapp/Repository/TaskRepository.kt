@@ -5,6 +5,7 @@ import com.example.todoapp.Data.Room_database.TaskItem
 import kotlinx.coroutines.flow.Flow
 
 class TaskRepository(private val dao: TaskDao) {
+
     fun getAllTask(): Flow<List<TaskItem>> {
         return dao.getAllTask()
     }
