@@ -32,13 +32,13 @@ class TaskViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deleteTask(task: TaskItem) {
         viewModelScope.launch {
-            repository.update(task)
+            repository.delete(task)
         }
     }
 
     fun updateTask(task: TaskItem) {
         viewModelScope.launch {
-            repository.delete(task)
+            repository.update(task)
         }
     }
 }
