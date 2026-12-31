@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Circle
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
@@ -42,7 +42,9 @@ fun TodoItem(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(if (item.isDone) Color.Gray else Color.White),
+        colors = CardDefaults.cardColors(
+            containerColor = if (item.isDone) Color.LightGray.copy(0.5f) else Color.White
+        ),
         border = BorderStroke(1.dp, Grey)
 
 
@@ -60,11 +62,11 @@ fun TodoItem(
             ) {
                 Icon(
                     imageVector =
-                        if (item.isDone) Icons.Filled.Circle
+                        if (item.isDone) Icons.Filled.CheckCircle
                         else Icons.Default.RadioButtonUnchecked,
-                    contentDescription = "",
+                    contentDescription = if (item.isDone) "Mark task incomplete" else "Mark task complete",
                     modifier = Modifier.size(24.dp),
-                    tint = if (item.isDone) Color.Green else Grey
+                    tint = if (item.isDone) Color.DarkGray.copy(0.8f) else Grey
                 )
             }
             Spacer(modifier = Modifier.width(4.dp))
@@ -78,20 +80,20 @@ fun TodoItem(
                 textDecoration = if (item.isDone) TextDecoration.LineThrough else null
             )
 
-            Row() {
+            Row {
                 IconButton(
-                    onClick = onDeleteClick
+                    onClick = onEditClick
                 ) {
                     Icon(
                         imageVector = Icons.Default.Edit,
-                        contentDescription = "Delete Edit",
+                        contentDescription = "Edit Task",
                         tint = Grey,
                         modifier = Modifier.size(24.dp)
                     )
                 }
 
                 IconButton(
-                    onClick = onEditClick
+                    onClick = onDeleteClick
                 ) {
                     Icon(
                         imageVector = Icons.Default.DeleteOutline,
